@@ -1,0 +1,26 @@
+name: School Website CI
+
+on:
+  push:
+    branches:
+      - 'dev/**'
+      - develop
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check required files
+        run: |
+          if [ ! -f "index.html" ] || [ ! -f "style.css" ]; then
+            echo "Required files are missing!"
+            exit 1
+          fi
+          echo "School website files found successfully!"
