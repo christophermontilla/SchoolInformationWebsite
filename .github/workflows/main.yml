@@ -3,7 +3,7 @@ name: School Website CI
 on:
   push:
     branches:
-      - 'dev/**'
+      - 'dev/christopher'
       - develop
   pull_request:
     branches:
